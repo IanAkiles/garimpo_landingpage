@@ -260,7 +260,7 @@ body.paused .ticker-track { animation-play-state:paused }
     </div>
   </div>
 
-  <section class="chapter shell" id="essencia" aria-labelledby="essencia-title">
+  <section class="chapter shell" id="essencia" tabindex="-1" aria-labelledby="essencia-title">
     <div class="section-top reveal">
       <div>
         <div class="kicker">01 / A essência</div>
@@ -287,7 +287,7 @@ body.paused .ticker-track { animation-play-state:paused }
     </div>
   </section>
 
-  <section class="chapter story" id="jornada" aria-labelledby="jornada-title">
+  <section class="chapter story" id="jornada" tabindex="-1" aria-labelledby="jornada-title">
     <div class="shell story-grid">
       <div class="story-heading reveal">
         <div class="kicker">02 / O caminho</div>
@@ -312,7 +312,7 @@ body.paused .ticker-track { animation-play-state:paused }
     </div>
   </section>
 
-  <section class="manifesto" id="proximo" aria-labelledby="proximo-title">
+  <section class="manifesto" id="proximo" tabindex="-1" aria-labelledby="proximo-title">
     <div class="reveal">
       <div class="kicker">03 / A próxima descoberta</div>
       <span class="asterisk" aria-hidden="true">✳</span>
@@ -354,7 +354,11 @@ const dialog = $("#mobile-menu");
 $("#year").textContent = new Date().getFullYear();
 $("#open-menu").onclick = () => dialog.showModal();
 dialog.querySelector(".close").onclick = () => dialog.close();
-dialog.querySelectorAll("a").forEach(a => a.onclick = () => dialog.close());
+dialog.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  const section = document.getElementById(a.hash.slice(1));
+  dialog.close();
+  if (section) section.focus({preventScroll:true});
+}));
 dialog.addEventListener("click", e => {
   const r = dialog.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right ||
