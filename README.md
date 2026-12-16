@@ -80,6 +80,12 @@ Regras da montagem atual:
 
 Para trocar o link do grupo, altere a constante `whatsapp` no início do mesmo script.
 
+## Checklist antes de trocar uma oferta
+
+- Abra o anúncio final e confira se a imagem, o preço e a forma de pagamento correspondem ao item anunciado. Confira estoque e frete para a região que a oferta atende.
+- Se não confirmar o desconto anunciado, omita o campo opcional `discount` em vez de reaproveitar o valor anterior.
+- Abra a página no celular e confirme a posição do card, o carregamento da imagem e o destino dos botões de loja e do grupo.
+
 ## Aviso sobre ofertas
 
 Preços, descontos, avaliações e posições de venda foram informados na montagem da seleção e **não são atualizados automaticamente**. Condições, estoque, frete e disponibilidade podem mudar. Os links de compra levam ao Mercado Livre ou à Shopee e usam `rel="sponsored"`, pois podem ser links de afiliado. Confira tudo no anúncio antes de comprar.
